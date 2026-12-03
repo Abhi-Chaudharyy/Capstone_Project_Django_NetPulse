@@ -1,0 +1,58 @@
+{% extends "devices/base.html" %}
+
+{% block title %}Overview{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <h1>Network Overview</h1>
+    <a class="btn btn-primary" href="{% url 'admin:devices_device_add' %}">+ Add Device</a>
+</div>
+
+<section class="cards">
+    <div class="card stat">
+        <span class="stat-label">Total Devices</span>
+        <span class="stat-value" id="total-devices">{{ total_devices }}</span>
+    </div>
+    <div class="card stat online">
+        <span class="stat-label">Online</span>
+        <span class="stat-value" id="online-devices">{{ online_devices }}</span>
+    </div>
+    <div class="card stat offline">
+        <span class="stat-label">Offline</span>
+        <span class="stat-value" id="offline-devices">{{ offline_devices }}</span>
+    </div>
+    <div class="card stat">
+        <span class="stat-label">Locations</span>
+        <span class="stat-value" id="location-count">{{ location_count }}</span>
+    </div>
+</section>
+
+<section class="card">
+    <div class="card-header">
+        <h2>Recently Added</h2>
+        <a href="{% url 'devices:device_list' %}">View full inventory &rarr;</a>
+    </div>
+    {% if recent_devices %}
+    <div class="table-wrap">
+        <table>
+            <thead>
+                <tr><th>Device ID</th><th>Name</th><th>Type</th><th>Status</th><th>Location</th></tr>
+            </thead>
+            <tbody>
+                {% for device in recent_devices %}
+                <tr>
+                    <td>{{ device.device_id }}</td>
+                    <td>{{ device.device_name }}</td>
+                    <td>{{ device.device_type }}</td>
+                    <td><span class="badge badge-{{ device.status|lower }}">{{ device.status }}</span></td>
+                    <td>{{ device.location }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+    {% else %}
+    <p class="empty-state">No devices yet. Use <strong>Add Device</strong> to create one.</p>
+    {% endif %}
+</section>
+{% endblock %}

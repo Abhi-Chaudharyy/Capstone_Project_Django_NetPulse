@@ -1,0 +1,25 @@
+{% load static %}<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}NetPulse{% endblock %} | NetPulse</title>
+    <link rel="stylesheet" href="{% static 'devices/style.css' %}">
+</head>
+<body>
+    <header class="topbar">
+        <div class="container topbar-inner">
+            <a class="brand" href="{% url 'devices:dashboard' %}">NetPulse</a>
+            <nav>
+                <a href="{% url 'devices:dashboard' %}" class="{% if request.resolver_match.url_name == 'dashboard' %}active{% endif %}">Overview</a>
+                <a href="{% url 'devices:device_list' %}" class="{% if request.resolver_match.url_name == 'device_list' %}active{% endif %}">Inventory</a>
+                <a href="{% url 'admin:index' %}">Admin</a>
+            </nav>
+        </div>
+    </header>
+    <main class="container">
+        {% block content %}{% endblock %}
+    </main>
+    <footer class="container footer">NetPulse Django &middot; Device Monitoring</footer>
+</body>
+</html>
